@@ -1,0 +1,39 @@
+// ==============================================================
+// DAX Measures - Teen Social Media & Mental Health Analytics
+// ==============================================================
+
+// 1. Core Sample Metrics
+Total Teens = COUNTROWS('Teen_Health_Data')
+
+// 2. Average Behavioral & Academic Indicators
+Avg Stress = AVERAGE('Teen_Health_Data'[Stress_Level])
+
+Avg Sleep = AVERAGE('Teen_Health_Data'[Sleep_Hours])
+
+Avg GPA = AVERAGE('Teen_Health_Data'[GPA])
+
+Avg Physical Activity = AVERAGE('Teen_Health_Data'[Physical_Activity_Hours])
+
+Avg Social Media Usage = AVERAGE('Teen_Health_Data'[Social_Media_Usage_Hours])
+
+// 3. Platform Market Share %
+TikTok Usage Share = 
+DIVIDE(
+    CALCULATE([Total Teens], 'Teen_Health_Data'[Platform] = "TikTok"), 
+    [Total Teens], 
+    0
+)
+
+Instagram Usage Share = 
+DIVIDE(
+    CALCULATE([Total Teens], 'Teen_Health_Data'[Platform] = "Instagram"), 
+    [Total Teens], 
+    0
+)
+
+Both Platform Share = 
+DIVIDE(
+    CALCULATE([Total Teens], 'Teen_Health_Data'[Platform] = "Both"), 
+    [Total Teens], 
+    0
+)
